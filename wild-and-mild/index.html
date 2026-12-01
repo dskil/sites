@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F2EDE4">
+  <title>Wild &amp; Mild — цветы, которые передают то, что не скажешь</title>
+  <meta name="description" content="Wild &amp; Mild — цветочная лавка в Котельниках. Букеты на заказ: полевые, розы и классика, сезонные композиции. Доставка по Котельникам и Москве.">
+  <meta property="og:title" content="Wild &amp; Mild — цветы, которые передают то, что не скажешь">
+  <meta property="og:description" content="Букеты на заказ: полевые, розы и классика, сезонные композиции. Срезка свежая, упаковка — крафт и лён.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="imgs/peonies.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F3A22'/%3E%3Cpath d='M32 50V30M32 30c0-8 6-14 14-14 0 8-6 14-14 14zM32 34c0-8-6-14-14-14 0 8 6 14 14 14z' fill='none' stroke='%23FAF8F5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <noscript>
+    <style>
+      [data-reveal],
+      .hero__media img {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" id="brandHome" href="#top" aria-label="Wild &amp; Mild — в начало страницы">
+        <span class="brand__logo" id="logoMark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M16 16.5c0-5 3.2-8 8-8 0 4.8-3 8-8 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M16 19.5c0-5-3.2-8-8-8 0 4.8 3 8 8 8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="16" cy="10.5" r="2.6" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__name">Wild &amp; Mild</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#bouquets">Букеты</a>
+        <a href="#builder">Конструктор</a>
+        <a href="#about">О лавке</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#author">Кейс</a>
+      </nav>
+      <a class="btn btn--primary header__cta" href="#builder">Собрать букет</a>
+      <button class="burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Котельники · доставка по Москве</p>
+          <h1 class="hero__title">Цветы, которые передают то, что не скажешь</h1>
+          <p class="hero__lead">Собираем под настроение и повод. Срезка свежая, упаковка — крафт и лён, без пластиковых лент.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#bouquets">Букеты и цены</a>
+            <a class="btn btn--text btn--lg" href="#builder">Собрать под повод</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="hero__frame">
+            <img src="imgs/peonies.jpg" alt="Букет белых пионов и голубого дельфиниума в белой упаковке" width="736" height="981" fetchpriority="high">
+          </div>
+          <p class="hero__caption">Пионы, дельфиниум, нигелла · 6 900 ₽</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="picks" aria-label="Направления">
+      <div class="container">
+        <ul class="picks__list">
+          <li class="pick pick--field">
+            <a class="pick__link" href="#bouquets">
+              <span class="pick__media">
+                <img src="imgs/romashka-hand.jpg" alt="Букет ромашек и голубых цветов в крафтовой бумаге на солнце" width="736" height="981" loading="lazy">
+              </span>
+              <span class="pick__body">
+                <span class="pick__name">Полевые</span>
+                <span class="pick__note">Ромашка, нигелла, травы. Самый лёгкий букет</span>
+                <span class="pick__price">от 2 200 ₽</span>
+              </span>
+            </a>
+          </li>
+          <li class="pick pick--rose">
+            <a class="pick__link" href="#bouquets">
+              <span class="pick__media">
+                <img src="imgs/red-burlap.jpg" alt="Букет красных роз в мешковине с ветками и гипсофилой" width="1200" height="1597" loading="lazy">
+              </span>
+              <span class="pick__body">
+                <span class="pick__name">Розы и классика</span>
+                <span class="pick__note">Розовые, красные, бордо. Плотный букет</span>
+                <span class="pick__price">от 3 400 ₽</span>
+              </span>
+            </a>
+          </li>
+          <li class="pick pick--sage">
+            <a class="pick__link" href="#about">
+              <span class="pick__media">
+                <img src="imgs/girl.jpg" alt="Девушка в бежевом пальто несёт букет розовых роз в крафтовой бумаге" width="736" height="981" loading="lazy">
+              </span>
+              <span class="pick__body">
+                <span class="pick__name">Со вкусом</span>
+                <span class="pick__note">Сезонные миксы, которые собираем сами</span>
+                <span class="pick__price">от 4 200 ₽</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <p class="picks__band">Срезка в салоне — по вторникам и пятницам · Фото букета до оплаты</p>
+      </div>
+    </section>
+
+    <section class="bouquets section" id="bouquets">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Букеты</p>
+          <h2 class="section__title">Шесть букетов, которые собираем чаще всего</h2>
+          <p class="section__lead">Состав меняется по срезке, цена — нет. Если нужен другой размер, соберём под ваш бюджет.</p>
+        </div>
+
+        <div class="bouquets__grid">
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/romashka-ribbon.jpg" alt="Букет ромашек в крафтовой бумаге с белой лентой" width="736" height="981" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Ромашка</h3>
+              <p class="bouquet__compose">Ромашка, нигелла, листья ивы</p>
+              <p class="bouquet__price">2 200 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Ромашка">Собрать такой</button>
+            </div>
+          </article>
+
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/crush-2.jpg" alt="Букет пионовидных роз с розовыми лепестками в бумаге с корой" width="1080" height="1440" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Crush</h3>
+              <p class="bouquet__compose">Роза пионовидная, зелень</p>
+              <p class="bouquet__price">2 900 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Crush">Собрать такой</button>
+            </div>
+          </article>
+
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/pink-roses.jpg" alt="Букет розовых пионовидных роз в мешковине" width="736" height="981" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Пудра</h3>
+              <p class="bouquet__compose">Пионовидная роза, гипсофила</p>
+              <p class="bouquet__price">3 400 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Пудра">Собрать такой</button>
+            </div>
+          </article>
+
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/red-gypsophila.jpg" alt="Крупный букет красных роз с гипсофилой в крафтовой бумаге" width="1200" height="1600" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Бордо</h3>
+              <p class="bouquet__compose">Алые розы, гипсофила</p>
+              <p class="bouquet__price">4 800 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Бордо">Собрать такой</button>
+            </div>
+          </article>
+
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/rust-pink.jpg" alt="Букет розовых и алых роз в крафте с лентой" width="1080" height="1440" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Терракота</h3>
+              <p class="bouquet__compose">Роза пудровая, роза кустовая, зелень</p>
+              <p class="bouquet__price">5 200 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Терракота">Собрать такой</button>
+            </div>
+          </article>
+
+          <article class="bouquet">
+            <div class="bouquet__media">
+              <img src="imgs/peonies.jpg" alt="Букет белых пионов и голубого дельфиниума в белой упаковке" width="736" height="981" loading="lazy">
+            </div>
+            <div class="bouquet__body">
+              <h3 class="bouquet__name">Лён и лёд</h3>
+              <p class="bouquet__compose">Пионы, дельфиниум, нигелла</p>
+              <p class="bouquet__price">6 900 ₽</p>
+              <button class="bouquet__pick" type="button" data-pick="Лён и лёд">Собрать такой</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="bouquets__foot">Нет букета под повод? <a class="link-arrow" href="#builder">Соберём с нуля</a></p>
+      </div>
+    </section>
+
+    <section class="builder" id="builder">
+      <div class="container builder__inner">
+        <div class="builder__text">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Конструктор</p>
+          <h2 class="section__title">Соберите букет за два вопроса</h2>
+          <p class="builder__lead">Повод и бюджет — этого хватит, чтобы предложить букет. Цена ниже — вилка за размер «как на фото», цвет и упаковку подберём по срезке.</p>
+        </div>
+
+        <div class="builder__stage" id="builderStage">
+          <p class="builder__step" id="builderStep">1 из 2</p>
+
+          <div class="builder__panel" data-builder-panel="1">
+            <p class="builder__legend">По какому поводу</p>
+            <div class="builder__chips">
+              <button class="chip" type="button" data-builder="reason" data-value="день рождения">День рождения</button>
+              <button class="chip" type="button" data-builder="reason" data-value="свидание">Свидание</button>
+              <button class="chip" type="button" data-builder="reason" data-value="просто так">Просто так</button>
+              <button class="chip" type="button" data-builder="reason" data-value="свадьба">Свадьба</button>
+              <button class="chip" type="button" data-builder="reason" data-value="открытие">Открытие</button>
+            </div>
+            <button class="btn btn--primary builder__next" type="button" id="builderNext">Дальше</button>
+          </div>
+
+          <div class="builder__panel" data-builder-panel="2" hidden>
+            <p class="builder__legend">На какую сумму</p>
+            <div class="builder__chips">
+              <button class="chip" type="button" data-builder="budget" data-value="до 3 000 ₽">до 3 000 ₽</button>
+              <button class="chip" type="button" data-builder="budget" data-value="3 000–5 000 ₽">3 000–5 000 ₽</button>
+              <button class="chip" type="button" data-builder="budget" data-value="от 5 000 ₽">от 5 000 ₽</button>
+            </div>
+            <div class="builder__result" id="builderResult" aria-live="polite">
+              <p class="builder__offer">Подходящие букеты</p>
+              <ul class="builder__list" id="builderList"></ul>
+            </div>
+            <div class="builder__actions">
+              <a class="btn btn--primary" href="#order" id="builderGo">Подставить в заявку</a>
+              <button class="btn btn--text" type="button" id="builderReset">Начать заново</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container about__inner">
+        <div class="about__media">
+          <img src="imgs/salon.jpg" alt="Салон: полки с цветами, светлый прилавок и зелень под стеклянной крышей" width="736" height="977" loading="lazy">
+        </div>
+        <div class="about__text">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>О лавке</p>
+          <h2 class="section__title">Собираем сами, в этом салоне</h2>
+          <p class="about__lead">В Wild &amp; Mild нет готовых букетов в витрине: сборка идёт после заказа, пока цветы стоят под светом в салоне. Так стебли не стоят в бумаге лишние дни.</p>
+          <dl class="about__facts">
+            <div>
+              <dt>Адрес</dt>
+              <dd>Москва, Котельники, ул. Сосновая, 12</dd>
+            </div>
+            <div>
+              <dt>Часы</dt>
+              <dd>Ежедневно, 09:00 — 21:00</dd>
+            </div>
+            <div>
+              <dt>Срезка</dt>
+              <dd>Свежая партия по вторникам и пятницам</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="choose section" id="choose">
+      <div class="container choose__inner">
+        <div class="choose__text">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Со вкусом</p>
+          <h2 class="section__title">Про букет можно и не рассказывать</h2>
+          <p class="choose__lead">Присылаете фото девушки, коллеги, интерьера — собираем в той же палитре. Так букет совпадает с тем, кому он адресован, а не с референсом из ленты.</p>
+          <ul class="choose__list">
+            <li>Смотрим цвет одежды и стены, а не только цветы</li>
+            <li>Подбираем бумагу: крафт, лён или кальку</li>
+            <li>Присылаем фото готового букета до оплаты</li>
+          </ul>
+          <ol class="choose__steps">
+            <li>Пришлите фото</li>
+            <li>Соберём и покажем</li>
+            <li>Заберёте или привезём</li>
+          </ol>
+        </div>
+        <div class="choose__media">
+          <img src="imgs/crush-1.jpg" alt="Букет розовых роз в обёртке с биркой на фоне чёрной одежды" width="736" height="981" loading="lazy">
+          <p class="choose__note">Фото подскажет палитру</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps section" id="steps">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Как заказать</p>
+          <h2 class="section__title">Три шага, без переписок на час</h2>
+        </div>
+        <ol class="steps__list">
+          <li class="step">
+            <p class="step__num">01</p>
+            <h3 class="step__title">Подбор</h3>
+            <p class="step__text">Пишете повод, дату и бюджет. Предлагаем букет и цену.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">02</p>
+            <h3 class="step__title">Сборка</h3>
+            <p class="step__text">Собираем и присылаем фото до оплаты. Что не понравится — переделаем.</p>
+          </li>
+          <li class="step">
+            <p class="step__num">03</p>
+            <h3 class="step__title">Доставка</h3>
+            <p class="step__text">Курьер в Котельниках и в Москве или самовывоз из салона.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="delivery" id="delivery">
+      <div class="container delivery__inner">
+        <div class="delivery__head">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Доставка</p>
+          <h2 class="delivery__title">Доставка и самовывоз</h2>
+          <p class="delivery__lead">Цену называем до заказа. Курьер привозит букет в день сборки, самовывоз — со стойки у салона.</p>
+        </div>
+        <dl class="delivery__list">
+          <div>
+            <dt>Котельники</dt>
+            <dd>300 ₽, в день заказа</dd>
+          </div>
+          <div>
+            <dt>Москва, в пределах МКАД</dt>
+            <dd>500 ₽, в день заказа</dd>
+          </div>
+          <div>
+            <dt>Самовывоз из салона</dt>
+            <dd>Бесплатно, готовим за 2–3 часа</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="reviews section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Отзывы</p>
+          <h2 class="section__title">Что пишут после</h2>
+        </div>
+        <div class="reviews__grid">
+          <figure class="review review--sage">
+            <div class="review__media">
+              <img class="review__photo" src="imgs/romashka-hand.jpg" alt="Букет ромашек и голубых цветов в крафтовой бумаге на солнце" width="736" height="981" loading="lazy">
+            </div>
+            <div class="review__body">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+              </div>
+              <blockquote class="review__text">Попросила букет не «как на картинке», а чтобы пахло летом. Пришла ромашка с нигеллой, бабушка держала его в руках и улыбалась.</blockquote>
+              <figcaption class="review__author"><span>Анна</span><span class="review__meta">Котельники · март</span></figcaption>
+            </div>
+          </figure>
+          <figure class="review review--field">
+            <div class="review__media">
+              <img class="review__photo" src="imgs/red-gypsophila.jpg" alt="Крупный букет красных роз с гипсофилой в крафтовой бумаге" width="1200" height="1600" loading="lazy">
+            </div>
+            <div class="review__body">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+              </div>
+              <blockquote class="review__text">Заказывал красные розы на юбилей жене. Ударили по времени при подборе и привезли ровно к ужину.</blockquote>
+              <figcaption class="review__author"><span>Максим</span><span class="review__meta">Москва · февраль</span></figcaption>
+            </div>
+          </figure>
+          <figure class="review review--cream">
+            <div class="review__media">
+              <img class="review__photo" src="imgs/crush-3.jpg" alt="Пышный букет красных роз в бумаге с корой" width="736" height="981" loading="lazy">
+            </div>
+            <div class="review__body">
+              <div class="review__stars" role="img" aria-label="Оценка 5 из 5">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.1 5.6.8-4 4 .9 5.6L10 14.6l-5 2.7.9-5.6-4-4 5.6-.8z"/></svg>
+              </div>
+              <blockquote class="review__text">Букет на открытие кафе привезли точно ко времени. Утром официанты разобрали оставшиеся цветы по вазам на столах.</blockquote>
+              <figcaption class="review__author"><span>Дина</span><span class="review__meta">Люберцы · июнь</span></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="container order__inner">
+        <div class="order__text">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Заявка</p>
+          <h2 class="section__title">Собрать букет</h2>
+          <p class="order__lead">Расскажите повод, дату и бюджет. Мы ответим в будни в течение часа.</p>
+          <ul class="order__contacts">
+            <li><span class="order__k">Telegram</span><a class="order__v" href="https://t.me/picture_support" target="_blank" rel="noopener">@picture_support</a></li>
+            <li><span class="order__k">Почта</span><a class="order__v" href="mailto:dskil.dev@gmail.com">dskil.dev@gmail.com</a></li>
+            <li><span class="order__k">ВКонтакте</span><a class="order__v" href="https://vk.ru/dskildev" target="_blank" rel="noopener">vk.ru/dskildev</a></li>
+          </ul>
+        </div>
+        <form class="form" id="orderForm" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span class="field__label">Имя</span>
+              <input type="text" name="name" autocomplete="given-name" required>
+              <span class="field__error">Как к вам обращаться</span>
+            </label>
+            <label class="field">
+              <span class="field__label">Куда ответить</span>
+              <input type="text" name="contact" autocomplete="tel" required>
+              <span class="field__error">Укажите телефон или Telegram</span>
+            </label>
+          </div>
+          <div class="form__row">
+            <label class="field">
+              <span class="field__label">Повод</span>
+              <input type="text" name="reason" placeholder="Например: день рождения">
+            </label>
+            <label class="field">
+              <span class="field__label">Дата</span>
+              <input type="date" name="date">
+            </label>
+          </div>
+          <label class="field field--select">
+            <span class="field__label">Букет</span>
+            <select name="bouquet" id="bouquetSelect">
+              <option value="">Не определился</option>
+              <option value="Ромашка" data-price="2200">Ромашка — 2 200 ₽</option>
+              <option value="Crush" data-price="2900">Crush — 2 900 ₽</option>
+              <option value="Пудра" data-price="3400">Пудра — 3 400 ₽</option>
+              <option value="Бордо" data-price="4800">Бордо — 4 800 ₽</option>
+              <option value="Терракота" data-price="5200">Терракота — 5 200 ₽</option>
+              <option value="Лён и лёд" data-price="6900">Лён и лёд — 6 900 ₽</option>
+              <option value="Другой">Другой — соберём с нуля</option>
+            </select>
+          </label>
+<p class="form__total" id="formTotal" aria-live="polite">Итого за букет: <b>—</b></p>
+          <fieldset class="form__budget">
+            <legend class="field__label">Бюджет</legend>
+            <label class="radio"><input type="radio" name="budget" value="до 3 000 ₽"><span>до 3 000</span></label>
+            <label class="radio"><input type="radio" name="budget" value="3 000–5 000 ₽"><span>3 000–5 000</span></label>
+            <label class="radio"><input type="radio" name="budget" value="от 5 000 ₽"><span>от 5 000</span></label>
+          </fieldset>
+          <label class="field">
+            <span class="field__label">Пожелания</span>
+            <textarea name="comment" rows="3" placeholder="Цвет, настроение, кому и куда"></textarea>
+          </label>
+          <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+            <span class="submit__label">Отправить заявку</span>
+            <span class="submit__spinner" aria-hidden="true"></span>
+          </button>
+          <p class="form__hint">Демо-сайт: заявка сохраняется только в этой вкладке.</p>
+          <div class="form__success" role="status" aria-live="polite">
+            <span class="form__success-mark" aria-hidden="true">
+              <svg class="form__success-ring" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="23" class="form__success-circle"/>
+                <path d="M15 24.5l6.2 6.2L33 17.5" class="form__success-tick"/>
+              </svg>
+            </span>
+            <span class="form__success-title">Спасибо, заявка ушла</span>
+            <span class="form__success-text">В демо ответа не будет. Чтобы обсудить заказ, напишите в Telegram.</span>
+            <button class="form__again" type="button" id="sendAgain">Отправить ещё одну</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="proof section" id="proof">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow"><span class="eyebrow__stem" aria-hidden="true"></span>Для заказчика</p>
+          <h2 class="section__title">Сайт на телефоне, планшете и компьютере</h2>
+          <p class="section__lead">Та же страница на 390, 820 и 1440 px. Фото сжаты и подгружаются по мере прокрутки, поэтому первый экран открывается быстро даже на мобильном интернете.</p>
+        </div>
+        <figure class="proof__figure">
+          <div class="proof__view proof__view--mobile">
+            <img src="imgs/proof/mobile-390.webp" alt="Полная страница Wild &amp; Mild на телефоне, 390 px" width="390" height="2600" loading="lazy">
+          </div>
+          <div class="proof__view proof__view--tablet">
+            <img src="imgs/proof/tablet-820.webp" alt="Страница Wild &amp; Mild на планшете, 820 px" width="820" height="3400" loading="lazy">
+          </div>
+          <figcaption class="proof__caption">390 · 820 · один макет, без конструктора</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="author" id="author">
+      <div class="container author__inner">
+        <div class="author__text">
+          <p class="eyebrow eyebrow--dark"><span class="eyebrow__stem" aria-hidden="true"></span>кейс веб-разработки</p>
+          <h2 class="author__title">Этот сайт — <em>мой кейс</em>,<br>а не шапка для продажи цветов</h2>
+          <p class="author__lead">Wild &amp; Mild — демонстрационный проект: спокойный бренд и понятная структура для малого бизнеса. Я собираю такие сайты для цветочных лавок, кафе и небольших производств — быстро, аккуратно и без конструкторов.</p>
+          <ul class="author__list">
+            <li>лендинг, который понятен владельцу сразу</li>
+            <li>конструктор букета, форма заявки, плавные анимации</li>
+            <li>чистая вёрстка: загружается быстро, легко править</li>
+          </ul>
+          <div class="author__contacts">
+            <a class="author__contact" href="https://t.me/picture_support" target="_blank" rel="noopener">
+              <span class="author__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 10.5l6 2.5 2.5 6.5L22 3z"/><path d="M8 13l11-8.5"/></svg>
+              </span>
+              <span><b>Telegram</b><small>@picture_support</small></span>
+            </a>
+            <a class="author__contact" href="mailto:dskil.dev@gmail.com">
+              <span class="author__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg>
+              </span>
+              <span><b>Почта</b><small>dskil.dev@gmail.com</small></span>
+            </a>
+            <a class="author__contact" href="https://vk.ru/dskildev" target="_blank" rel="noopener">
+              <span class="author__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.4c-5.1 0-8.3-3.6-8.4-9.5h2.7c.1 4.3 2 6.2 3.5 6.6V7.9h2.5v3.8c1.4-.1 2.8-1.6 3.3-3.8h2.5a6.6 6.6 0 0 1-2.9 4.4 6.9 6.9 0 0 1 3.4 4.3h-2.7c-.4-1.7-1.7-3-3.6-3.2v3.2h-.3z"/></svg>
+              </span>
+              <span><b>ВКонтакте</b><small>vk.ru/dskildev</small></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="author__card">
+          <div class="author__sign">
+            <span>dskil</span>
+            <small>веб-разработка</small>
+          </div>
+          <p class="author__card-lead">«Кейс цветочной лавки — это не про цветы. Это про доверие: заказчик видит, как будет выглядеть его бизнес онлайн».</p>
+          <dl class="author__card-facts">
+            <div><dt>Проект</dt><dd>лендинг цветочной лавки</dd></div>
+            <div><dt>Роль</dt><dd>дизайн и вёрстка</dd></div>
+            <div><dt>Срок</dt><dd>1–4 дня</dd></div>
+            <div><dt>Стек</dt><dd>HTML, CSS, JS — без сборщиков</dd></div>
+          </dl>
+          <a class="btn btn--primary btn--block" href="https://t.me/picture_support" target="_blank" rel="noopener">Обсудить ваш сайт
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="brand brand--footer">Wild &amp; Mild</span>
+        <p class="footer__note">Демонстрационный проект. Адрес, цены и отзывы вымышлены.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="#bouquets">Букеты</a>
+        <a href="#builder">Конструктор</a>
+        <a href="#about">О лавке</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#author">Кейс</a>
+        <a href="#order">Заявка</a>
+      </nav>
+      <p class="footer__author">Сделано <a href="https://t.me/picture_support" target="_blank" rel="noopener">dskil</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

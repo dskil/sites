@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORDWERK — коллекция часов. Демо-кейс веб-разработки</title>
+<meta name="description" content="NORDWERK — витрина коллекции шести моделей часов. Демо-кейс веб-разработки от dskil, вымышленный бренд.">
+<meta property="og:title" content="NORDWERK — коллекция часов">
+<meta property="og:description" content="Шесть моделей под одной линией. Витрина коллекции. Демо-кейс веб-разработки dskil.">
+<link rel="preload" as="image" href="img/scene/f000.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0D0D'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2F1EE' stroke-width='3'/%3E%3Cpath d='M32 20v12l8 5' fill='none' stroke='%23F2F1EE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+
+<noscript>
+  <style>
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <div class="header__row">
+    <a class="header__logo" href="#" data-brand>
+      <span class="header__clock" aria-hidden="true">
+        <svg class="clock" viewBox="0 0 40 40">
+          <circle class="clock__face" cx="20" cy="20" r="18.5"></circle>
+          <circle class="clock__inner" cx="20" cy="20" r="15.4"></circle>
+          <g class="clock__marks">
+            <line x1="20" y1="3.4" x2="20" y2="6.6"></line>
+            <line x1="20" y1="33.4" x2="20" y2="36.6"></line>
+            <line x1="3.4" y1="20" x2="6.6" y2="20"></line>
+            <line x1="33.4" y1="20" x2="36.6" y2="20"></line>
+          </g>
+          <line class="clock__hand clock__hand--hour" x1="20" y1="21.5" x2="20" y2="11.6" data-hand="hour"></line>
+          <line class="clock__hand clock__hand--minute" x1="20" y1="22" x2="20" y2="7.6" data-hand="minute"></line>
+          <line class="clock__hand clock__hand--second" x1="20" y1="23.4" x2="20" y2="6.2" data-hand="second"></line>
+          <circle class="clock__pin" cx="20" cy="20" r="1.7"></circle>
+        </svg>
+      </span>
+      <span class="header__name">NORDWERK</span>
+    </a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a href="#details">Подробно</a>
+      <a href="#collection" aria-current="true">Коллекция</a>
+      <a href="#about">О бренде</a>
+      <a href="#author">Кейс</a>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--primary header__cta" href="#order">Подобрать модель</a>
+      <button class="header__burger" type="button" aria-expanded="false" aria-controls="mobile-nav" data-burger>
+        <span class="header__burger-icon" aria-hidden="true"><span></span><span></span></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="header__mobile" id="mobile-nav" hidden data-mobile-nav>
+    <a href="#collection">Коллекция</a>
+    <a href="#details">Подробно</a>
+    <a href="#about">О бренде</a>
+    <a href="#author">Кейс</a>
+    <a class="btn btn--primary btn--block" href="#order">Подобрать модель</a>
+  </div>
+</header>
+
+<main id="top">
+
+  
+
+  <section class="hero" aria-labelledby="hero-title" data-scene>
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__stage">
+      <div class="hero__frame" data-scene-frame>
+        <img class="hero__before" src="img/scene/f001.webp" alt="" width="1280" height="720" hidden>
+        <img src="img/scene/f000.webp" alt="NORDWERK Chronos: механические часы, разбирающиеся на части" width="1000" height="720" data-frame>
+      </div>
+      <button class="hero__break" type="button" data-phone-break>Разобрать на части</button>
+      
+            <div class="container hero__inner">
+        <div class="hero__lines" data-lines>
+          <div class="hero__line" data-line="0">
+            <h1 id="hero-title">Вам не нужны все часы мира</h1>
+            <p>Шесть моделей под одну линию. Демо-кейс веб-разработки.</p>
+          </div>
+          
+          
+          <div class="hero__line" data-line="3">
+            <h2>Механизм видно, если открыть крышку</h2>
+            <p>Латунные шестерни на рубиновых камнях, запас хода 42 часа.</p>
+          </div>
+          <div class="hero__line" data-line="4">
+            <h2>Прокрутите — часы разберутся</h2>
+            <p>От стекла до браслета, по одному узлу за раз.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#collection">Смотреть коллекцию</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="specs" id="specs" aria-label="Ключевые характеристики">
+    <div class="container">
+      <ul class="specs__row">
+        <li data-reveal>
+          <span class="specs__num">40 <span>мм</span></span>
+          <span class="specs__cap">корпус, без учёта ушек</span>
+        </li>
+        <li data-reveal>
+          <span class="specs__num">100 <span>м</span></span>
+          <span class="specs__cap">защита от воды</span>
+        </li>
+        <li data-reveal>
+          <span class="specs__num">42 <span>ч</span></span>
+          <span class="specs__cap">запас хода</span>
+        </li>
+        <li data-reveal>
+          <span class="specs__num">6</span>
+          <span class="specs__cap">моделей в коллекции</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  
+
+  <section class="details" id="details" aria-labelledby="details-title">
+    <div class="container details__inner">
+      <div class="details__head">
+        <h2 class="section-title" id="details-title">Что внутри корпуса</h2>
+        <p class="details__note">Пять деталей, которые собираются в одни часы. Нажмите на деталь, чтобы увидеть её в разборе.</p>
+      </div>
+      <div class="parts" data-parts>
+        <figure class="parts__viewer">
+          <div class="parts__stage" data-parts-stage>
+            <img class="parts__img" loading="lazy" decoding="async" src="img/scene/f002.webp" alt="Стекло и безель — вид в разборе часов NORDWERK" width="1280" height="720" data-parts-img>
+            <span class="parts__frame-label" aria-hidden="true">Разбор · 05 узлов</span>
+            <span class="parts__lines" aria-hidden="true"></span>
+            <span class="parts__tick" aria-hidden="true" style="--x: 16%"></span>
+            <span class="parts__tick" aria-hidden="true" style="--x: 34%"></span>
+            <span class="parts__tick" aria-hidden="true" style="--x: 52%"></span>
+            <span class="parts__tick" aria-hidden="true" style="--x: 70%"></span>
+            <span class="parts__tick" aria-hidden="true" style="--x: 86%"></span>
+          </div>
+          <div class="parts__rail" data-parts-rail aria-hidden="true">
+            <span class="parts__rail-fill" data-parts-rail-fill></span>
+          </div>
+          <figcaption class="parts__caption">
+            <span class="parts__caption-main">
+              <span class="parts__caption-num" data-parts-num>01</span>
+              <span class="parts__caption-name" data-parts-caption>Стекло и безель</span>
+            </span>
+          </figcaption>
+        </figure>
+        <ol class="parts__list" role="list">
+          <li>
+            <button class="part is-active" type="button" data-part="2" data-part-name="Стекло и безель" aria-pressed="true">
+              <span class="part__num">01</span>
+              <span class="part__body">
+                <span class="part__name">Стекло и безель</span>
+                <span class="part__text">Сапфир в рамке безеля. Меняется отдельно, корпус при этом не снимают.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part" type="button" data-part="14" data-part-name="Циферблат" aria-pressed="false">
+              <span class="part__num">02</span>
+              <span class="part__body">
+                <span class="part__name">Циферблат</span>
+                <span class="part__text">Метки высотой в миллиметр, дата в окне. Стрелки видно и в сумерках.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part" type="button" data-part="40" data-part-name="Механизм" aria-pressed="false">
+              <span class="part__num">03</span>
+              <span class="part__body">
+                <span class="part__name">Механизм</span>
+                <span class="part__text">Латунные шестерни на рубиновых камнях. Запас хода — 42 часа.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part" type="button" data-part="70" data-part-name="Корпус" aria-pressed="false">
+              <span class="part__num">04</span>
+              <span class="part__body">
+                <span class="part__name">Корпус</span>
+                <span class="part__text">Матовый металл с полированной фаской. Вода до 100 метров.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part" type="button" data-part="100" data-part-name="Браслет" aria-pressed="false">
+              <span class="part__num">05</span>
+              <span class="part__body">
+                <span class="part__name">Браслет</span>
+                <span class="part__text">Звенья на винтах, регулируются под руку без инструмента.</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection" aria-labelledby="collection-title">
+    <div class="container collection__head">
+      <div>
+        <h2 class="section-title" id="collection-title">Найдите свои часы</h2>
+        <p class="section-lead">Шесть моделей. Отметьте материал, размер и браслет — останутся те, что подходят.</p>
+      </div>
+
+    </div>
+
+    <div class="container filters" data-filters>
+      <div class="filters__row" role="group" aria-label="Материал корпуса">
+        <span class="filters__label">Корпус</span>
+        <button class="chip" type="button" data-filter="case" data-value="steel" aria-pressed="false">Сталь</button>
+        <button class="chip" type="button" data-filter="case" data-value="titanium" aria-pressed="false">Титан</button>
+        <button class="chip" type="button" data-filter="case" data-value="pvd" aria-pressed="false">PVD-покрытие</button>
+      </div>
+      <div class="filters__row" role="group" aria-label="Размер корпуса">
+        <span class="filters__label">Размер</span>
+        <button class="chip" type="button" data-filter="size" data-value="38" aria-pressed="false">38 мм</button>
+        <button class="chip" type="button" data-filter="size" data-value="40" aria-pressed="false">40 мм</button>
+        <button class="chip" type="button" data-filter="size" data-value="42" aria-pressed="false">42 мм</button>
+      </div>
+      <div class="filters__row" role="group" aria-label="Браслет">
+        <span class="filters__label">Браслет</span>
+        <button class="chip" type="button" data-filter="bracelet" data-value="steel" aria-pressed="false">Сталь</button>
+        <button class="chip" type="button" data-filter="bracelet" data-value="leather" aria-pressed="false">Кожа</button>
+        <button class="chip" type="button" data-filter="bracelet" data-value="rubber" aria-pressed="false">Резина</button>
+      </div>
+      <div class="filters__foot">
+        <div class="filters__status">
+          <p class="filters__count" role="status" data-filter-count>Показаны все 6 моделей</p>
+          <button class="filters__reset" type="button" data-filter-reset hidden>Сбросить фильтры</button>
+        </div>
+        <div class="collection__controls" data-controls>
+          <button class="icon-btn" type="button" aria-label="Предыдущая модель" data-slide-prev>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Следующая модель" data-slide-next>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="collection__wrapper">
+      <div class="collection__track" data-track>
+        <article class="model" data-model="nw-01" data-case="pvd" data-size="42" data-bracelet="rubber">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-01.webp" alt="NW-01 Northfield: чёрный корпус, восьмиугольный безель, цифровые экраны" width="300" height="454">
+            <span class="model__stock model__stock--in">В наличии</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-01</p>
+              <span class="model__size">42 мм</span>
+            </div>
+            <h3 class="model__name">Northfield</h3>
+            <p class="model__note">Чёрный корпус, стрелки и цифры сразу. Спортивная, прочная, для рук не в покое.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>PVD-сталь</dd></div>
+              <div><dt>Браслет</dt><dd>резина</dd></div>
+              <div><dt>Вода</dt><dd>200 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">28 400 ₽</span>
+                <span class="model__month">или 2 367 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-01">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="model" data-model="nw-02" data-case="steel" data-size="40" data-bracelet="steel">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-02.webp" alt="NW-02 Mariner: стальной корпус, синий циферблат, три счётчика" width="294" height="496">
+            <span class="model__stock model__stock--in">В наличии</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-02</p>
+              <span class="model__size">40 мм</span>
+            </div>
+            <h3 class="model__name">Mariner</h3>
+            <p class="model__note">Синий циферблат, три счётчика, стальной браслет. Та, что подходит и к рубашке, и к футболке.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>сталь</dd></div>
+              <div><dt>Браслет</dt><dd>сталь</dd></div>
+              <div><dt>Вода</dt><dd>100 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">46 900 ₽</span>
+                <span class="model__month">или 3 908 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-02">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="model" data-model="nw-03" data-case="steel" data-size="40" data-bracelet="steel">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-03.webp" alt="NW-03 Mariner Black: стальной корпус, чёрный циферблат" width="296" height="504">
+            <span class="model__stock model__stock--wait">Под заказ · 3 недели</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-03</p>
+              <span class="model__size">40 мм</span>
+            </div>
+            <h3 class="model__name">Mariner Black</h3>
+            <p class="model__note">Та же форма, что у Mariner, но циферблат чёрный. Строже и незаметнее на руке.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>сталь</dd></div>
+              <div><dt>Браслет</dt><dd>сталь</dd></div>
+              <div><dt>Вода</dt><dd>100 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">46 900 ₽</span>
+                <span class="model__month">или 3 908 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-03">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="model" data-model="nw-04" data-case="steel" data-size="40" data-bracelet="steel">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-04.webp" alt="NW-04 Summit: двуцветный браслет, белый циферблат, рифленый безель" width="277" height="496">
+            <span class="model__stock model__stock--wait">Под заказ · 5 недель</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-04</p>
+              <span class="model__size">40 мм</span>
+            </div>
+            <h3 class="model__name">Summit</h3>
+            <p class="model__note">Двухцветный браслет, белый циферблат, разметка по секторам. Самая парадная в коллекции.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>сталь</dd></div>
+              <div><dt>Браслет</dt><dd>сталь и золото</dd></div>
+              <div><dt>Вода</dt><dd>100 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">74 500 ₽</span>
+                <span class="model__month">или 6 208 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-04">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="model" data-model="nw-05" data-case="titanium" data-size="42" data-bracelet="steel">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-05.webp" alt="NW-05 Regatta: синий циферблат, красная секундная стрелка" width="300" height="469">
+            <span class="model__stock model__stock--in">В наличии</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-05</p>
+              <span class="model__size">42 мм</span>
+            </div>
+            <h3 class="model__name">Regatta</h3>
+            <p class="model__note">Синий циферблат и одна красная стрелка. Второго цвета здесь нет — и не нужно.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>титан</dd></div>
+              <div><dt>Браслет</dt><dd>сталь</dd></div>
+              <div><dt>Вода</dt><dd>100 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">52 200 ₽</span>
+                <span class="model__month">или 4 350 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-05">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="model" data-model="nw-06" data-case="steel" data-size="38" data-bracelet="leather">
+          <div class="model__media">
+            <img loading="lazy" decoding="async" src="img/watch-inner-06.webp" alt="NW-06 Halo: тонкий чёрный корпус, циферблат со звёздным рисунком" width="300" height="453">
+            <span class="model__stock model__stock--in">В наличии</span>
+          </div>
+          <div class="model__body">
+            <div class="model__top">
+              <p class="model__id">NW-06</p>
+              <span class="model__size">38 мм</span>
+            </div>
+            <h3 class="model__name">Halo</h3>
+            <p class="model__note">Тонкий корпус, звёздный циферблат. Чтобы она была не про время, а про настроение.</p>
+            <dl class="model__spec">
+              <div><dt>Корпус</dt><dd>сталь</dd></div>
+              <div><dt>Браслет</dt><dd>кожа</dd></div>
+              <div><dt>Вода</dt><dd>50 м</dd></div>
+            </dl>
+            <div class="model__foot">
+              <div class="model__money">
+                <span class="model__price">38 700 ₽</span>
+                <span class="model__month">или 3 225 ₽/мес × 12</span>
+              </div>
+              <button class="fav" type="button" aria-pressed="false" data-fav="nw-06">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 16.5S3 12.6 3 7.9A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7 2.3c0 4.7-7 8.6-7 8.6z"/></svg>
+                <span class="visually-hidden">В избранное</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="collection__empty" data-filter-empty hidden>Под такие условия моделей нет. Снимите один фильтр — найдётся.</p>
+    </div>
+    <div class="container collection__foot">
+      <p class="collection__swipe">Листайте, чтобы увидеть все шесть</p>
+      <div class="collection__dots" data-dots aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="container about__inner">
+      <div class="about__text">
+        <p class="eyebrow eyebrow--ink">О бренде</p>
+        <h2 class="section-title about__title" id="about-title">Одни часы на десять лет — это не про экономию</h2>
+        <p>NORDWERK собирает небольшой набор моделей и не меняет его каждый сезон. Модель, которую вы выбрали сегодня, можно будет через несколько лет просто принести в ремонт.</p>
+        <p>Каждый циферблат делает одна маленькая мастерская. Их не много, поэтому партии короткие, а модели выходят редко.</p>
+        <ul class="about__list">
+          <li><span class="about__num">01</span>Стекло меняется отдельно, без нового корпуса</li>
+          <li><span class="about__num">02</span>Ремешок и браслет снимаются без инструмента</li>
+          <li><span class="about__num">03</span>Все модели в одной единой шкале размеров</li>
+        </ul>
+      </div>
+      <aside class="about__log" aria-label="История моделей">
+        <p class="about__log-title">Сборка по моделям</p>
+        <ol class="about__log-list">
+          <li>
+            <span class="about__log-year">2019</span>
+            <span class="about__log-name">Mariner</span>
+            <span class="about__log-line" style="--line: 64%"></span>
+          </li>
+          <li>
+            <span class="about__log-year">2021</span>
+            <span class="about__log-name">Regatta</span>
+            <span class="about__log-line" style="--line: 88%"></span>
+          </li>
+          <li>
+            <span class="about__log-year">2023</span>
+            <span class="about__log-name">Summit</span>
+            <span class="about__log-line" style="--line: 51%"></span>
+          </li>
+          <li>
+            <span class="about__log-year">2025</span>
+            <span class="about__log-name">Halo</span>
+            <span class="about__log-line" style="--line: 97%"></span>
+          </li>
+        </ol>
+        <p class="about__log-note">Партии короткие: пока не собрана вся, следующая не начинается.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="container order__inner">
+      <div class="order__text">
+        <h2 class="section-title" id="order-title">Подберём модель</h2>
+        <p class="section-lead">Напишите, что носите чаще и какой размер вам нужен. Ответим и подскажем, какая модель под вашу руку.</p>
+        <ul class="order__contacts">
+          <li>
+            <a href="mailto:dskil.dev@gmail.com">
+              <span class="order__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg>
+              </span>
+              <span class="order__contact-body">
+                <span class="order__contact-label">Почта</span>
+                <span class="order__contact-value">dskil.dev@gmail.com</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/picture_support" target="_blank" rel="noopener">
+              <span class="order__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 10.5l6 2.5 2.5 6.5L22 3z"/><path d="M8 13l11-8.5"/></svg>
+              </span>
+              <span class="order__contact-body">
+                <span class="order__contact-label">Telegram</span>
+                <span class="order__contact-value">@picture_support</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="https://vk.ru/dskildev" target="_blank" rel="noopener">
+              <span class="order__contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 17.4c-5.1 0-8.3-3.6-8.4-9.5h2.7c.1 4.3 2 6.2 3.5 6.6V7.9h2.5v3.8c1.4-.1 2.8-1.6 3.3-3.8h2.5a6.6 6.6 0 0 1-2.9 4.4 6.9 6.9 0 0 1 3.4 4.3h-2.7c-.4-1.7-1.7-3-3.6-3.2v3.2h-.3z"/></svg>
+              </span>
+              <span class="order__contact-body">
+                <span class="order__contact-label">ВКонтакте</span>
+                <span class="order__contact-value">vk.ru/dskildev</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="order__note">
+          <span class="order__note-label">Как это работает</span>
+          <p>Демо-кейс: форма ничего не отправляет. На живом сайте ответ приходит в тот же день.</p>
+        </div>
+      </div>
+      <form class="form" data-form novalidate>
+        <div class="form__fields" data-form-fields>
+          <div class="form__row">
+            <label class="form__label" for="name">Имя</label>
+            <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="contact">Контакт</label>
+            <input class="form__input" id="contact" name="contact" type="text" autocomplete="off" placeholder="Телефон, Telegram или почта" required>
+          </div>
+          <div class="form__row">
+            <label class="form__label" for="message">Что важно</label>
+            <textarea class="form__input form__textarea" id="message" name="message" rows="3" placeholder="Например: размер запястья 17 см, ношу с рубашкой"></textarea>
+          </div>
+          <button class="btn btn--primary form__submit" type="submit">Отправить</button>
+          <p class="form__note" role="status" data-form-status></p>
+        </div>
+        <div class="form__success" data-form-success hidden>
+          <span class="form__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3 class="form__success-title">Заявка ушла</h3>
+          <p class="form__success-text">Это демо: данные никуда не отправляются. На живом сайте здесь будет ваша почта или чат.</p>
+          <button class="btn btn--ghost" type="button" data-form-again>Отправить ещё одну</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="proof" aria-label="Что даём при покупке">
+    <div class="container proof__inner">
+      <div class="proof__item">
+        <span class="proof__label">Гарантия</span>
+        <span class="proof__value">5 лет</span>
+        <p>На механизм и корпус. При поломке не по вашей вине — починим или заменим.</p>
+      </div>
+      <div class="proof__item">
+        <span class="proof__label">Примерить</span>
+        <span class="proof__value">Мастерская и шоурум</span>
+        <p>Обе линии есть на руке. Запишитесь — отложим модель на день.</p>
+      </div>
+      <div class="proof__item">
+        <span class="proof__label">Срок службы</span>
+        <span class="proof__value">10 лет и больше</span>
+        <p>Механизм рассчитан на длинную работу, расходники и ремешки меняются и через годы.</p>
+      </div>
+    </div>
+  </section>
+  <section class="author" id="author" aria-labelledby="author-title">
+    <div class="container author__inner">
+      <div class="author__main">
+        <p class="eyebrow eyebrow--accent">кейс веб-разработки</p>
+        <h2 class="section-title" id="author-title">Этот сайт — мой кейс, а не витрина продаж</h2>
+        <p class="section-lead">NORDWERK — демонстрационный проект: вымышленный бренд часов, вымышленные цены и модели. Я собираю такие сайты для малого бизнеса — витрины, каталоги, лендинги — без конструкторов и библиотек.</p>
+        <ul class="author__list">
+          <li>витрина с прокруткой моделей и избранным</li>
+          <li>сцена разборки часов по прокрутке</li>
+          <li>чистая вёрстка HTML, CSS и JS: грузится быстро, правится просто</li>
+        </ul>
+        <div class="author__contacts">
+          <a class="author__contact" href="https://t.me/picture_support" target="_blank" rel="noopener">
+            <span class="author__contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L2 10.5l6 2.5 2.5 6.5L22 3z"/><path d="M8 13l11-8.5"/></svg>
+            </span>
+            <span><b>Telegram</b><small>@picture_support</small></span>
+          </a>
+          <a class="author__contact" href="mailto:dskil.dev@gmail.com">
+            <span class="author__contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg>
+            </span>
+            <span><b>Почта</b><small>dskil.dev@gmail.com</small></span>
+          </a>
+          <a class="author__contact" href="https://vk.ru/dskildev" target="_blank" rel="noopener">
+            <span class="author__contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.8 17.4c-5.1 0-8.3-3.6-8.4-9.5h2.7c.1 4.3 2 6.2 3.5 6.6V7.9h2.5v3.8c1.4-.1 2.8-1.6 3.3-3.8h2.5a6.6 6.6 0 0 1-2.9 4.4 6.9 6.9 0 0 1 3.4 4.3h-2.7c-.4-1.7-1.7-3-3.6-3.2v3.2h-.3z"/></svg>
+            </span>
+            <span><b>ВКонтакте</b><small>vk.ru/dskildev</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="author__card">
+        <div class="author__sign">
+          <span>dskil</span>
+          <small>веб-разработка</small>
+        </div>
+        <p class="author__card-lead">«Витрина часов — это про доверие к вещи. Заказчик должен увидеть, как будет выглядеть его товар, а не макет с надписью «здесь будет фото»».</p>
+        <dl class="author__card-facts">
+          <div><dt>Проект</dt><dd>витрина коллекции</dd></div>
+          <div><dt>Роль</dt><dd>дизайн и вёрстка</dd></div>
+          <div><dt>Стек</dt><dd>HTML, CSS, JS — без сборщиков</dd></div>
+        </dl>
+        <a class="btn btn--block" href="https://t.me/picture_support" target="_blank" rel="noopener">Обсудить ваш сайт<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">NORDWERK</span>
+      <p>Демо-кейс. Бренд, модели, цены и характеристики вымышлены.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Навигация в подвале">
+      <a href="#collection" aria-current="true">Коллекция</a>
+      <a href="#details">Подробно</a>
+      <a href="#about">О бренде</a>
+      <a href="https://t.me/picture_support" target="_blank" rel="noopener">Telegram</a>
+      <a href="mailto:dskil.dev@gmail.com">Почта</a>
+      <a href="https://vk.ru/dskildev" target="_blank" rel="noopener">ВКонтакте</a>
+    </nav>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2026 NORDWERK. Демо-кейс.</p>
+    <p class="footer__author">Сделано <a href="https://t.me/picture_support" target="_blank" rel="noopener">dskil</a></p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>document.documentElement.classList.remove("no-js");</script>
+</body>
+</html>
+
