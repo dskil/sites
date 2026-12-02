@@ -355,7 +355,7 @@ ul, ol {
 .header__burger-icon span {
   display: block;
   height: 1px;
-  background: var(--c-ink);
+  background: #f2f0ec;
   transition: transform var(--fast) var(--ease);
 }
 
