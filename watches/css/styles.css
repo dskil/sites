@@ -378,11 +378,13 @@ ul, ol {
 .header__mobile a {
   padding-block: 14px;
   font-size: 17px;
-  color: var(--c-ink);
+  color: #f2f0ec;
 }
 
 .header__mobile .btn {
   margin-top: 12px;
+  background: #f2f0ec;
+  color: #0a0a0a;
 }
 
 @keyframes menu-in {

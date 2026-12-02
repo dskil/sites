@@ -398,15 +398,24 @@ textarea:focus-visible {
   display: block;
   height: 1px;
   background: var(--ink);
-  transition: opacity var(--t-fast) var(--ease);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
 .burger[aria-expanded="true"] .burger__line:first-child {
-  opacity: 0;
+  transform: translateY(3px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger__line:last-child {
+  transform: translateY(-3px) rotate(-45deg);
 }
 
 body.menu-open {
   overflow: hidden;
+}
+
+body.menu-open .brand {
+  position: relative;
+  z-index: 70;
 }
 
 @media (max-width: 819px) {
