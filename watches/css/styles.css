@@ -367,6 +367,10 @@ ul, ol {
   transform: translateY(-3px) rotate(-45deg);
 }
 
+.header__mobile[hidden] {
+  display: none;
+}
+
 .header__mobile {
   display: grid;
   gap: 2px;
