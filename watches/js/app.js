@@ -159,21 +159,23 @@
     if (!burger || !panel) {
       return;
     }
+    function setOpen(open) {
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.hidden = !open;
+      panel.style.display = open ? "grid" : "none";
+    }
+    setOpen(false);
     burger.addEventListener("click", function () {
-      var open = burger.getAttribute("aria-expanded") === "true";
-      burger.setAttribute("aria-expanded", open ? "false" : "true");
-      panel.hidden = open;
+      setOpen(burger.getAttribute("aria-expanded") !== "true");
     });
     qsa("a", panel).forEach(function (link) {
       link.addEventListener("click", function () {
-        burger.setAttribute("aria-expanded", "false");
-        panel.hidden = true;
+        setOpen(false);
       });
     });
     window.addEventListener("resize", function () {
       if (window.matchMedia("(min-width: 880px)").matches) {
-        burger.setAttribute("aria-expanded", "false");
-        panel.hidden = true;
+        setOpen(false);
       }
     });
   }
