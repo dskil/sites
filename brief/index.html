@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка на сайт — dskil</title>
+<meta name="description" content="Расскажите про проект: пришлю пример сайта под вашу нишу и назову цену.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#top">dskil<span> · сайты для малого бизнеса</span></a>
+</header>
+
+<main id="top">
+  <section class="intro">
+    <h1>Расскажите про проект</h1>
+    <p class="lead">Шесть полей, две минуты. Отвечу в течение дня в удобном мессенджере: покажу пример под вашу нишу и назову цену.</p>
+    <ul class="facts">
+      <li>Лендинг — от 10 000 ₽</li>
+      <li>Срок — 3–4 дня</li>
+      <li>Предоплата 50%</li>
+    </ul>
+  </section>
+
+  <form class="card" id="lead-form" novalidate>
+    <div class="field">
+      <label for="name">Как вас зовут</label>
+      <input id="name" name="name" type="text" autocomplete="name" required placeholder="Имя">
+      <span class="err" data-for="name"></span>
+    </div>
+
+    <div class="field">
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 999 000-00-00">
+      <span class="err" data-for="phone"></span>
+    </div>
+
+    <div class="field">
+      <label for="contact">Telegram или почта <span class="opt">— если удобнее писать</span></label>
+      <input id="contact" name="contact" type="text" autocomplete="off" placeholder="@username или mail@mail.ru">
+      <span class="err" data-for="contact"></span>
+    </div>
+
+    <div class="field">
+      <label for="business">Чем занимаетесь</label>
+      <input id="business" name="business" type="text" placeholder="Кофейня, цветы, ремонт, салон…">
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="need">Что нужно</label>
+        <select id="need" name="need">
+          <option>Лендинг, одна страница</option>
+          <option>Сайт на 2–3 страницы</option>
+          <option>Сайт на 5–8 страниц</option>
+          <option>Заявки и база клиентов</option>
+          <option>Пока не знаю</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="budget">Бюджет</label>
+        <select id="budget" name="budget">
+          <option>10 000 – 15 000 ₽</option>
+          <option>15 000 – 20 000 ₽</option>
+          <option>40 000 – 70 000 ₽</option>
+          <option>Больше 70 000 ₽</option>
+          <option>Пока не решил</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="wishes">Что должно быть на сайте</label>
+      <textarea id="wishes" name="wishes" rows="4" placeholder="Меню с ценами, фото работ, форма записи, карта проезда…"></textarea>
+    </div>
+
+    <div class="field">
+      <label class="check">
+        <input id="agree" name="agree" type="checkbox" required>
+        <span>Согласен на обработку персональных данных</span>
+      </label>
+      <span class="err" data-for="agree"></span>
+    </div>
+
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button class="submit" type="submit">Отправить заявку</button>
+    <p class="note" id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="thanks" id="thanks" hidden>
+    <h2>Заявка ушла</h2>
+    <p>Спасибо. Отвечу в течение дня — обычно быстрее. Если срочно, напишите сразу в Telegram.</p>
+    <a class="back" href="https://t.me/picture_support">@picture_support</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <a href="https://t.me/picture_support">Telegram</a>
+    <a href="mailto:dskil.dev@gmail.com">dskil.dev@gmail.com</a>
+    <a href="https://vk.ru/dskildev">ВКонтакте</a>
+  </div>
+  <p>Сайты на чистом HTML, CSS и JavaScript. Без конструкторов.</p>
+</footer>
+
+<script src="js/form.js"></script>
+</body>
+</html>
