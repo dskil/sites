@@ -4,7 +4,7 @@
 
   var ACCESS_KEY = "f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd";
   var TG_TOKEN = "9167941953:AAHiCjQgwBh3CL6jzjcur_hMJe0sgx2UriE";
-  var TG_CHAT = "";
+  var TG_CHAT = "8559458304";
 
   var status = document.getElementById("status");
   var thanks = document.getElementById("thanks");

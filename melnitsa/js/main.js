@@ -186,7 +186,7 @@
 
       var accessKey = 'f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd';
       var tgToken = '9167941953:AAHiCjQgwBh3CL6jzjcur_hMJe0sgx2UriE';
-      var tgChat = '';
+      var tgChat = '8559458304';
 
       var lines = ['Новая заявка — Мельница', ''];
       Object.keys(payload).forEach(function (key) {
