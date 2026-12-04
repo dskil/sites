@@ -404,7 +404,7 @@
         "Что важно": messageInput ? messageInput.value.trim() : ""
       };
 
-      var accessKey = "";
+      var accessKey = "f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd";
 
       if (!accessKey) {
         if (status) {
