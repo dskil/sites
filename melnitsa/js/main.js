@@ -168,10 +168,7 @@
         'Имя': String(data.get('name') || '').trim(),
         'Куда ответить': String(data.get('phone') || '').trim(),
         'Когда и на сколько': String(data.get('visit') || '').trim(),
-        'Комментарий': String(data.get('comment') || '').trim(),
-        '_subject': 'Демо «Мельница»: бронь — ' + String(data.get('name') || '').trim(),
-        '_template': 'table',
-        '_captcha': 'false'
+        'Комментарий': String(data.get('comment') || '').trim()
       };
 
       function restoreButton() {
@@ -182,23 +179,44 @@
         if (span) span.textContent = submitBtn.getAttribute('data-label') || 'Отправить заявку';
       }
 
-      fetch('https://formsubmit.co/ajax/dskil.dev@gmail.com', {
+      function fail(text) {
+        restoreButton();
+        if (hint) hint.textContent = text;
+      }
+
+      var accessKey = '';
+
+      if (!accessKey) {
+        fail('Форма на настройке. Напишите в Telegram: @picture_support');
+        return;
+      }
+
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({
+          access_key: accessKey,
+          subject: 'Демо «Мельница»: бронь — ' + payload['Имя'],
+          from_name: 'Сайт «Мельница»'
+        }, payload)),
+        signal: controller.signal
       })
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         })
         .then(function (result) {
-          if (result && result.success === 'false') throw new Error('rejected');
+          window.clearTimeout(timer);
+          if (!result || result.success !== true) throw new Error('rejected');
           form.classList.add('is-sent');
           restoreButton();
         })
         .catch(function () {
-          restoreButton();
-          if (hint) hint.textContent = 'Не получилось отправить. Напишите в Telegram: @picture_support';
+          window.clearTimeout(timer);
+          fail('Не получилось отправить. Напишите в Telegram: @picture_support');
         });
     });
   }

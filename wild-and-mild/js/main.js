@@ -407,10 +407,7 @@
         'Дата': String(data.get('date') || '').trim(),
         'Букет': String(data.get('bouquet') || '').trim(),
         'Бюджет': String(data.get('budget') || '').trim(),
-        'Комментарий': String(data.get('comment') || '').trim(),
-        '_subject': 'Демо Wild & Mild: заявка — ' + String(data.get('name') || '').trim(),
-        '_template': 'table',
-        '_captcha': 'false'
+        'Комментарий': String(data.get('comment') || '').trim()
       };
 
       var defaultLabel = submitButton ? submitButton.textContent : '';
@@ -423,26 +420,48 @@
         }
       }
 
-      fetch('https://formsubmit.co/ajax/dskil.dev@gmail.com', {
+      function showSuccess() {
+        form.classList.add('is-sent');
+        finish();
+        var success = form.querySelector('.form__success');
+        if (success) {
+          success.style.scrollMarginTop = '96px';
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      var accessKey = '';
+
+      if (!accessKey) {
+        finish();
+        if (submitButton) submitButton.textContent = 'Форма на настройке — напишите в Telegram';
+        return;
+      }
+
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({
+          access_key: accessKey,
+          subject: 'Демо Wild & Mild: заявка — ' + payload['Имя'],
+          from_name: 'Сайт Wild & Mild'
+        }, payload)),
+        signal: controller.signal
       })
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         })
         .then(function (result) {
-          if (result && result.success === 'false') throw new Error('rejected');
-          form.classList.add('is-sent');
-          finish();
-          var success = form.querySelector('.form__success');
-          if (success) {
-            success.style.scrollMarginTop = '96px';
-            success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
+          window.clearTimeout(timer);
+          if (!result || result.success !== true) throw new Error('rejected');
+          showSuccess();
         })
         .catch(function () {
+          window.clearTimeout(timer);
           finish();
           if (submitButton) submitButton.textContent = 'Не отправилось — попробовать ещё';
         });

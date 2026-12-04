@@ -401,11 +401,18 @@
       var payload = {
         "Имя": nameInput ? nameInput.value.trim() : "",
         "Контакт": value,
-        "Что важно": messageInput ? messageInput.value.trim() : "",
-        "_subject": "Демо NORDWERK: заявка — " + (nameInput ? nameInput.value.trim() : ""),
-        "_template": "table",
-        "_captcha": "false"
+        "Что важно": messageInput ? messageInput.value.trim() : ""
       };
+
+      var accessKey = "";
+
+      if (!accessKey) {
+        if (status) {
+          status.textContent = "Форма на настройке. Напишите в Telegram: @picture_support";
+          status.classList.add("is-error");
+        }
+        return;
+      }
 
       if (submitButton) {
         submitButton.disabled = true;
@@ -414,10 +421,18 @@
         status.textContent = "Отправляю…";
       }
 
-      fetch("https://formsubmit.co/ajax/dskil.dev@gmail.com", {
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(Object.assign({
+          access_key: accessKey,
+          subject: "Демо NORDWERK: заявка — " + payload["Имя"],
+          from_name: "Сайт NORDWERK"
+        }, payload)),
+        signal: controller.signal
       })
         .then(function (response) {
           if (!response.ok) {
@@ -426,7 +441,8 @@
           return response.json();
         })
         .then(function (result) {
-          if (result && result.success === "false") {
+          window.clearTimeout(timer);
+          if (!result || result.success !== true) {
             throw new Error("rejected");
           }
           fields.hidden = true;
@@ -437,6 +453,7 @@
           }
         })
         .catch(function () {
+          window.clearTimeout(timer);
           if (submitButton) {
             submitButton.disabled = false;
           }

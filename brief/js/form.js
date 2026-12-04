@@ -2,10 +2,11 @@
   var form = document.getElementById("lead-form");
   if (!form) return;
 
+  var ACCESS_KEY = "";
+
   var status = document.getElementById("status");
   var thanks = document.getElementById("thanks");
   var button = form.querySelector(".submit");
-  var endpoint = "https://formsubmit.co/ajax/dskil.dev@gmail.com";
 
   function setError(name, text) {
     var el = form.querySelector('.err[data-for="' + name + '"]');
@@ -59,30 +60,44 @@
       "Чем занимается": form.business.value.trim() || "не указано",
       "Что нужно": form.need.value,
       "Бюджет": form.budget.value,
-      "Пожелания": form.wishes.value.trim() || "не указано",
-      "_subject": "Заявка с сайта: " + form.name.value.trim() + " — " + form.need.value,
-      "_template": "table",
-      "_captcha": "false"
+      "Пожелания": form.wishes.value.trim() || "не указано"
     };
+
+    if (!ACCESS_KEY) {
+      status.textContent = "Форма на настройке. Напишите в Telegram: @picture_support";
+      status.className = "note bad";
+      return;
+    }
 
     button.disabled = true;
     status.textContent = "Отправляю…";
 
-    fetch(endpoint, {
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(data)
+      body: JSON.stringify(Object.assign({
+        access_key: ACCESS_KEY,
+        subject: "Заявка с сайта: " + data["Имя"] + " — " + data["Что нужно"],
+        from_name: "Страница заявки dskil"
+      }, data)),
+      signal: controller.signal
     })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
-      .then(function () {
+      .then(function (result) {
+        window.clearTimeout(timer);
+        if (!result || result.success !== true) throw new Error("rejected");
         form.hidden = true;
         thanks.hidden = false;
         thanks.scrollIntoView({ block: "center", behavior: "smooth" });
       })
       .catch(function () {
+        window.clearTimeout(timer);
         button.disabled = false;
         status.textContent = "Не получилось отправить. Напишите в Telegram: @picture_support";
         status.className = "note bad";
