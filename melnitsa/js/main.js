@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   'use strict';
 
   var root = document.documentElement;
@@ -157,18 +157,49 @@
 
       if (submitBtn) {
         submitBtn.classList.add('is-loading');
+        submitBtn.disabled = true;
         var label = submitBtn.querySelector('span');
         if (label) label.textContent = 'Отправляем…';
       }
 
-      window.setTimeout(function () {
-        form.classList.add('is-sent');
-        if (submitBtn) {
-          submitBtn.classList.remove('is-loading');
-          var label = submitBtn.querySelector('span');
-          if (label) label.textContent = submitBtn.getAttribute('data-label') || 'Отправить заявку';
-        }
-      }, 900);
+      var hint = form.querySelector('.form__hint');
+      var data = new FormData(form);
+      var payload = {
+        'Имя': String(data.get('name') || '').trim(),
+        'Куда ответить': String(data.get('phone') || '').trim(),
+        'Когда и на сколько': String(data.get('visit') || '').trim(),
+        'Комментарий': String(data.get('comment') || '').trim(),
+        '_subject': 'Демо «Мельница»: бронь — ' + String(data.get('name') || '').trim(),
+        '_template': 'table',
+        '_captcha': 'false'
+      };
+
+      function restoreButton() {
+        if (!submitBtn) return;
+        submitBtn.classList.remove('is-loading');
+        submitBtn.disabled = false;
+        var span = submitBtn.querySelector('span');
+        if (span) span.textContent = submitBtn.getAttribute('data-label') || 'Отправить заявку';
+      }
+
+      fetch('https://formsubmit.co/ajax/dskil.dev@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (result) {
+          if (result && result.success === 'false') throw new Error('rejected');
+          form.classList.add('is-sent');
+          restoreButton();
+        })
+        .catch(function () {
+          restoreButton();
+          if (hint) hint.textContent = 'Не получилось отправить. Напишите в Telegram: @picture_support';
+        });
     });
   }
 

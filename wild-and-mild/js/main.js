@@ -399,16 +399,53 @@
       if (submitButton) submitButton.disabled = true;
       form.classList.add('is-submitting');
 
-      window.setTimeout(function () {
+      var data = new FormData(form);
+      var payload = {
+        'Имя': String(data.get('name') || '').trim(),
+        'Контакт': String(data.get('contact') || '').trim(),
+        'Повод': String(data.get('reason') || '').trim(),
+        'Дата': String(data.get('date') || '').trim(),
+        'Букет': String(data.get('bouquet') || '').trim(),
+        'Бюджет': String(data.get('budget') || '').trim(),
+        'Комментарий': String(data.get('comment') || '').trim(),
+        '_subject': 'Демо Wild & Mild: заявка — ' + String(data.get('name') || '').trim(),
+        '_template': 'table',
+        '_captcha': 'false'
+      };
+
+      var defaultLabel = submitButton ? submitButton.textContent : '';
+
+      function finish() {
         form.classList.remove('is-submitting');
-        form.classList.add('is-sent');
-        if (submitButton) submitButton.disabled = false;
-        var success = form.querySelector('.form__success');
-        if (success) {
-          success.style.scrollMarginTop = '96px';
-          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = defaultLabel;
         }
-      }, 500);
+      }
+
+      fetch('https://formsubmit.co/ajax/dskil.dev@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (result) {
+          if (result && result.success === 'false') throw new Error('rejected');
+          form.classList.add('is-sent');
+          finish();
+          var success = form.querySelector('.form__success');
+          if (success) {
+            success.style.scrollMarginTop = '96px';
+            success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        })
+        .catch(function () {
+          finish();
+          if (submitButton) submitButton.textContent = 'Не отправилось — попробовать ещё';
+        });
     });
 
     var sendAgain = document.getElementById('sendAgain');

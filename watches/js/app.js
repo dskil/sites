@@ -394,12 +394,57 @@
       if (!fields || !success) {
         return;
       }
-      fields.hidden = true;
-      success.hidden = false;
-      var first = qs("button", success);
-      if (first) {
-        first.focus({ preventScroll: true });
+
+      var nameInput = qs("#name", form);
+      var messageInput = qs("#message", form);
+      var submitButton = qs("button[type='submit']", form);
+      var payload = {
+        "Имя": nameInput ? nameInput.value.trim() : "",
+        "Контакт": value,
+        "Что важно": messageInput ? messageInput.value.trim() : "",
+        "_subject": "Демо NORDWERK: заявка — " + (nameInput ? nameInput.value.trim() : ""),
+        "_template": "table",
+        "_captcha": "false"
+      };
+
+      if (submitButton) {
+        submitButton.disabled = true;
       }
+      if (status) {
+        status.textContent = "Отправляю…";
+      }
+
+      fetch("https://formsubmit.co/ajax/dskil.dev@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          return response.json();
+        })
+        .then(function (result) {
+          if (result && result.success === "false") {
+            throw new Error("rejected");
+          }
+          fields.hidden = true;
+          success.hidden = false;
+          var first = qs("button", success);
+          if (first) {
+            first.focus({ preventScroll: true });
+          }
+        })
+        .catch(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
+          }
+          if (status) {
+            status.textContent = "Не получилось отправить. Напишите в Telegram: @picture_support";
+            status.classList.add("is-error");
+          }
+        });
     });
 
     if (again) {
