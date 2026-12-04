@@ -3,6 +3,8 @@
   if (!form) return;
 
   var ACCESS_KEY = "f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd";
+  var TG_TOKEN = "9167941953:AAHiCjQgwBh3CL6jzjcur_hMJe0sgx2UriE";
+  var TG_CHAT = "";
 
   var status = document.getElementById("status");
   var thanks = document.getElementById("thanks");
@@ -42,6 +44,52 @@
     return ok;
   }
 
+  function sendTelegram(message) {
+    if (!TG_CHAT) return Promise.reject(new Error("no chat"));
+    return fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: message, disable_web_page_preview: true })
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (result) {
+        if (!result || !result.ok) throw new Error("rejected");
+        return true;
+      });
+  }
+
+  function sendEmail(data) {
+    if (!ACCESS_KEY) return Promise.reject(new Error("no key"));
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.assign({
+        access_key: ACCESS_KEY,
+        subject: "Заявка с сайта: " + data["Имя"] + " — " + data["Что нужно"],
+        from_name: "Страница заявки dskil"
+      }, data)),
+      signal: controller.signal
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (result) {
+        window.clearTimeout(timer);
+        if (!result || result.success !== true) throw new Error("rejected");
+        return true;
+      })
+      .catch(function (error) {
+        window.clearTimeout(timer);
+        throw error;
+      });
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     status.className = "note";
@@ -63,41 +111,22 @@
       "Пожелания": form.wishes.value.trim() || "не указано"
     };
 
-    if (!ACCESS_KEY) {
-      status.textContent = "Форма на настройке. Напишите в Telegram: @picture_support";
-      status.className = "note bad";
-      return;
-    }
+    var lines = ["Новая заявка с сайта dskil", ""];
+    Object.keys(data).forEach(function (key) {
+      lines.push(key + ": " + data[key]);
+    });
 
     button.disabled = true;
     status.textContent = "Отправляю…";
 
-    var controller = new AbortController();
-    var timer = window.setTimeout(function () { controller.abort(); }, 15000);
-
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(Object.assign({
-        access_key: ACCESS_KEY,
-        subject: "Заявка с сайта: " + data["Имя"] + " — " + data["Что нужно"],
-        from_name: "Страница заявки dskil"
-      }, data)),
-      signal: controller.signal
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json();
-      })
-      .then(function (result) {
-        window.clearTimeout(timer);
-        if (!result || result.success !== true) throw new Error("rejected");
+    sendTelegram(lines.join("\n"))
+      .catch(function () { return sendEmail(data); })
+      .then(function () {
         form.hidden = true;
         thanks.hidden = false;
         thanks.scrollIntoView({ block: "center", behavior: "smooth" });
       })
       .catch(function () {
-        window.clearTimeout(timer);
         button.disabled = false;
         status.textContent = "Не получилось отправить. Напишите в Telegram: @picture_support";
         status.className = "note bad";

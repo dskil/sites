@@ -431,37 +431,65 @@
       }
 
       var accessKey = 'f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd';
+      var tgToken = '9167941953:AAHiCjQgwBh3CL6jzjcur_hMJe0sgx2UriE';
+      var tgChat = '';
 
-      if (!accessKey) {
-        finish();
-        if (submitButton) submitButton.textContent = 'Форма на настройке — напишите в Telegram';
-        return;
+      var lines = ['Новая заявка — Wild & Mild', ''];
+      Object.keys(payload).forEach(function (key) {
+        lines.push(key + ': ' + payload[key]);
+      });
+      var message = lines.join('\n');
+
+      function sendTelegram() {
+        if (!tgChat) return Promise.reject(new Error('no chat'));
+        return fetch('https://api.telegram.org/bot' + tgToken + '/sendMessage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: tgChat, text: message, disable_web_page_preview: true })
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            if (!result || !result.ok) throw new Error('rejected');
+            return true;
+          });
       }
 
-      var controller = new AbortController();
-      var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+      function sendEmail() {
+        if (!accessKey) return Promise.reject(new Error('no key'));
+        var controller = new AbortController();
+        var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+        return fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            access_key: accessKey,
+            subject: 'Демо Wild & Mild: заявка — ' + payload['Имя'],
+            from_name: 'Сайт Wild & Mild'
+          }, payload)),
+          signal: controller.signal
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            window.clearTimeout(timer);
+            if (!result || result.success !== true) throw new Error('rejected');
+            return true;
+          })
+          .catch(function (error) {
+            window.clearTimeout(timer);
+            throw error;
+          });
+      }
 
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.assign({
-          access_key: accessKey,
-          subject: 'Демо Wild & Mild: заявка — ' + payload['Имя'],
-          from_name: 'Сайт Wild & Mild'
-        }, payload)),
-        signal: controller.signal
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.json();
-        })
-        .then(function (result) {
-          window.clearTimeout(timer);
-          if (!result || result.success !== true) throw new Error('rejected');
-          showSuccess();
-        })
+      sendTelegram()
+        .catch(function () { return sendEmail(); })
+        .then(function () { showSuccess(); })
         .catch(function () {
-          window.clearTimeout(timer);
           finish();
           if (submitButton) submitButton.textContent = 'Не отправилось — попробовать ещё';
         });

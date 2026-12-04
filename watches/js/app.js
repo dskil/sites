@@ -405,14 +405,8 @@
       };
 
       var accessKey = "f8c17ce7-04f6-42fd-ae95-2e82a31bfcfd";
-
-      if (!accessKey) {
-        if (status) {
-          status.textContent = "Форма на настройке. Напишите в Telegram: @picture_support";
-          status.classList.add("is-error");
-        }
-        return;
-      }
+      var tgToken = "9167941953:AAHiCjQgwBh3CL6jzjcur_hMJe0sgx2UriE";
+      var tgChat = "";
 
       if (submitButton) {
         submitButton.disabled = true;
@@ -421,30 +415,61 @@
         status.textContent = "Отправляю…";
       }
 
-      var controller = new AbortController();
-      var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+      var lines = ["Новая заявка — NORDWERK", ""];
+      Object.keys(payload).forEach(function (key) {
+        lines.push(key + ": " + payload[key]);
+      });
+      var message = lines.join("\n");
 
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(Object.assign({
-          access_key: accessKey,
-          subject: "Демо NORDWERK: заявка — " + payload["Имя"],
-          from_name: "Сайт NORDWERK"
-        }, payload)),
-        signal: controller.signal
-      })
-        .then(function (response) {
-          if (!response.ok) {
-            throw new Error("HTTP " + response.status);
-          }
-          return response.json();
+      function sendTelegram() {
+        if (!tgChat) return Promise.reject(new Error("no chat"));
+        return fetch("https://api.telegram.org/bot" + tgToken + "/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: tgChat, text: message, disable_web_page_preview: true })
         })
-        .then(function (result) {
-          window.clearTimeout(timer);
-          if (!result || result.success !== true) {
-            throw new Error("rejected");
-          }
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            if (!result || !result.ok) throw new Error("rejected");
+            return true;
+          });
+      }
+
+      function sendEmail() {
+        if (!accessKey) return Promise.reject(new Error("no key"));
+        var controller = new AbortController();
+        var timer = window.setTimeout(function () { controller.abort(); }, 15000);
+        return fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(Object.assign({
+            access_key: accessKey,
+            subject: "Демо NORDWERK: заявка — " + payload["Имя"],
+            from_name: "Сайт NORDWERK"
+          }, payload)),
+          signal: controller.signal
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (result) {
+            window.clearTimeout(timer);
+            if (!result || result.success !== true) throw new Error("rejected");
+            return true;
+          })
+          .catch(function (error) {
+            window.clearTimeout(timer);
+            throw error;
+          });
+      }
+
+      sendTelegram()
+        .catch(function () { return sendEmail(); })
+        .then(function () {
           fields.hidden = true;
           success.hidden = false;
           var first = qs("button", success);
@@ -453,10 +478,7 @@
           }
         })
         .catch(function () {
-          window.clearTimeout(timer);
-          if (submitButton) {
-            submitButton.disabled = false;
-          }
+          if (submitButton) submitButton.disabled = false;
           if (status) {
             status.textContent = "Не получилось отправить. Напишите в Telegram: @picture_support";
             status.classList.add("is-error");
